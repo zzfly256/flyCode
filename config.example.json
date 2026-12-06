@@ -1,0 +1,46 @@
+{
+  "default_provider": "openai-compatible",
+  "bash_timeout_seconds": 30,
+  "max_iterations": 100,
+  "reduction": {
+    "enabled": true,
+    "max_output_chars": 50000,
+    "clear_threshold_ratio": 0.6,
+    "keep_recent_rounds": 3,
+    "clear_at_least_tokens": 20000,
+    "exclude_tools": ["skill"],
+    "offload_dir": ""
+  },
+  "summarization": {
+    "enabled": true,
+    "threshold_ratio": 0.8,
+    "keep_recent_tokens": 20000,
+    "max_retries": 2
+  },
+  "providers": {
+    "openai-compatible": {
+      "api_type": "openai",
+      "api_key": "sk-your-key",
+      "base_url": "https://api.openai.com/v1",
+      "models": [
+        {
+          "name": "gpt-4o-mini",
+          "context_window": 128000,
+          "reasoning": ["off", "low", "medium", "high"]
+        }
+      ]
+    },
+    "anthropic": {
+      "api_type": "claude",
+      "api_key": "sk-ant-your-key",
+      "base_url": "https://api.anthropic.com",
+      "models": [
+        {
+          "name": "claude-sonnet-4-5",
+          "context_window": 200000,
+          "reasoning": ["off", "low", "medium", "high"]
+        }
+      ]
+    }
+  }
+}

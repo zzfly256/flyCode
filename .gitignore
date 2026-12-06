@@ -1,0 +1,28 @@
+# Build artifacts
+/flycode
+/flycode-*
+dist/
+*.exe
+*.test
+*.out
+
+# Local configuration and secrets
+config.json
+.env
+.env.*
+*.local.json
+
+# Runtime data
+*.jsonl
+offload/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Editors and OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
