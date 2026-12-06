@@ -61,7 +61,7 @@ Configuration precedence: **flags > environment variables > `config.json` > buil
 Run it **inside the directory you want the agent to work on** — the current working directory is the workspace root for tools, skills, and session storage.
 
 ```bash
-flycode                                # new session, auto-generated id
+flycode                                # new session, auto-generated UUIDv7 id
 flycode "list the files in this repo"  # prefills the prompt
 flycode -session refactor-auth         # continue or create a named session
 flycode -resume refactor-auth          # resume, error if missing

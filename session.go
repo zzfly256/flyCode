@@ -14,6 +14,7 @@ import (
 	"time"
 
 	"github.com/cloudwego/eino/schema"
+	"github.com/google/uuid"
 )
 
 // SessionStorage 持久化会话。存储介质替换（Redis / DB / 对象存储）只需实现此接口。
@@ -260,13 +261,14 @@ func workspaceID(cwd string) string {
 	return fmt.Sprintf("%s-%s", b.String(), hex.EncodeToString(sum[:4]))
 }
 
-// newSessionID 生成形如 20261129-205003-a1b2c3d4e5f6 的会话 ID（时间戳 + 随机后缀）。
+// newSessionID 生成 RFC 9562 UUIDv7 作为会话 ID。
+// 规范形式（36 字符，8-4-4-4-12），不含任何前缀；高 48 位为毫秒时间戳，
+// 因此会话列表按字典序排列即为创建顺序。
 func newSessionID() string {
-	var b [6]byte
-	if _, err := rand.Read(b[:]); err != nil {
-		return fmt.Sprintf("%d", time.Now().UnixNano())
+	if id, err := uuid.NewV7(); err == nil {
+		return id.String()
 	}
-	return time.Now().Format("20060102-150405") + "-" + hex.EncodeToString(b[:])
+	return uuid.NewString()
 }
 
 // newCompactionID 生成压缩记录 ID。

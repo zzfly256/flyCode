@@ -61,7 +61,7 @@ $EDITOR ~/.flycode/config.json
 请在**希望 Agent 操作的目录内**启动——当前工作目录即工作区根，工具、Skill 扫描与会话存储都以它为基准。
 
 ```bash
-flycode                              # 新建会话，自动生成 ID
+flycode                              # 新建会话，自动生成 UUIDv7 ID
 flycode "列出这个仓库的文件"           # 预填首轮输入
 flycode -session refactor-auth       # 续接或创建指定 ID 的会话
 flycode -resume refactor-auth        # 恢复会话，不存在则报错

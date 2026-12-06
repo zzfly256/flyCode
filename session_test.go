@@ -8,7 +8,29 @@ import (
 	"testing"
 
 	"github.com/cloudwego/eino/schema"
+	"github.com/google/uuid"
 )
+
+func TestNewSessionIDIsCanonicalUUIDv7(t *testing.T) {
+	seen := make(map[string]struct{}, 64)
+	for i := 0; i < 64; i++ {
+		id := newSessionID()
+		parsed, err := uuid.Parse(id)
+		if err != nil {
+			t.Fatalf("newSessionID() = %q, not a UUID: %v", id, err)
+		}
+		if parsed.String() != id {
+			t.Fatalf("id %q is not canonical form (%q)", id, parsed.String())
+		}
+		if parsed.Version() != 7 {
+			t.Fatalf("id %q has version %d, want 7", id, parsed.Version())
+		}
+		if _, dup := seen[id]; dup {
+			t.Fatalf("duplicate session id %q", id)
+		}
+		seen[id] = struct{}{}
+	}
+}
 
 func newTestStorage(t *testing.T) *FileSessionStorage {
 	t.Helper()

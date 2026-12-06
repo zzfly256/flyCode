@@ -53,6 +53,8 @@
 
 会话文件：`~/.flycode/<workspace>/<sessionID>.jsonl`，`workspace` 由 CWD 的 SHA-256 前 4 字节 + 目录基名生成，不同工作目录互不干扰。
 
+会话 ID 由程序自动生成时使用 RFC 9562 **UUIDv7**（规范 36 字符形式，无前缀）；高 48 位为毫秒时间戳，因此按字典序排列即为创建顺序。`-session` / `-resume` 仍接受任意用户自定的 ID 字符串。
+
 | 行类型 | 内容 |
 |---|---|
 | 消息行 | 一条完整 `Message`（role / content / tool_calls / tool_call_id / reasoning_content），永不删改 |
